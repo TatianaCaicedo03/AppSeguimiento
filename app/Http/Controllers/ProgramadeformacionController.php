@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\programadeformacion;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Validator;
 class ProgramadeformacionController extends Controller
 {
     /**
@@ -52,20 +52,22 @@ class ProgramadeformacionController extends Controller
             $input['Observaciones'] =$input['Observaciones'];
 
 
-            regionales::create($input);
+            programadeformacion::create($input);
             return back()->with('success','Programa Registrado');
 
         }catch (\Exception $e){
-            return back()->with('error','Error al crear Programa');}
+
+            return back()->with ('error','Error al crear Programa'.$e->getMessage());}
 
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+        public function show(string $NIS)
     {
-        //
+        $programadeformacion = programadeformacion:: findOrFail($NIS);
+        return view('Programa.show', compact('programadeformacion'));
     }
 
     /**
@@ -73,7 +75,8 @@ class ProgramadeformacionController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $programadeformacion = programadeformacion::findOrFail($id);
+        return view('Programa.edit', compact('programadeformacion'));
     }
 
     /**
@@ -81,14 +84,27 @@ class ProgramadeformacionController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $programadeformacion = programadeformacion::findOrFail($id);
+
+        $programadeformacion->update([
+            'Denominacion' => $request->Denominacion,
+            'Observaciones' => $request->Observaciones
+        ]);
+
+        return redirect()->route('Programa.index')
+            ->with('success', 'Programa de formacion  actualizado correctamente');
+
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($NIS)
     {
-        //
+    $programadeformacion = programadeformacion:: findOrFail($NIS);
+    $programadeformacion->delete();
+    return redirect()->route('Programa.index')
+        ->with('success', 'Programa eliminado correctamente');
     }
+
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\enteconformador;
 use Illuminate\Http\Request;
 
 class EnteconformadoController extends Controller
@@ -10,9 +11,8 @@ class EnteconformadoController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    { $enteconformador = $enteconformador :: all();
-        dd($enteconformador);
-        return view('enteconformador.index', compact('enteconformador'));
+    { $Enteconformador = enteconformador :: all();
+        return view('EnteConformador.index', compact('Enteconformador'));
     }
 
     /**
@@ -20,7 +20,7 @@ class EnteconformadoController extends Controller
      */
     public function create()
     {
-        //
+  return view('EnteConformador.create');
     }
 
     /**
@@ -28,38 +28,75 @@ class EnteconformadoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $v = Validator :: make($request->all(), [
+            'NIS' => ['required'],
+            'Tdoc' => ['required'],
+            'NumeroDoc' => ['required'],
+            'Nombres' => ['required'],
+            'Apellidos' => ['required'],
+            'Direccion' => ['required'],
+            'CorreoInstitucional' => ['required'],
+        ]);
+        if ($v->fails()) {
+            return back()-> with('errors', $v->errors());
+        }
+        try {
+            $input  = $request->all();
+            enteconformador::create($input);
+
+            return back()->with('success', 'Enteconformador guardado');
+    } catch (\Exception $e) {
+        return back()-> with('error', 'Error al guardar el registro'.$e->getMessage());}
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($NIS)
     {
-        //
+        $enteconform = enteconformador :: findOrFail($NIS);
+        return view('EnteConformador.show', compact('enteconform'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($NIS)
     {
-        //
+        $enteconform = enteconformador :: findOrFail($NIS);
+        return view('EnteConformador.edit', compact('enteconform'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $NIS)
     {
-        //
+        $enteconform = enteconformador :: findOrFail($NIS);
+        $enteconform->update ([
+            'NIS' => $request-> $NIS,
+            'Tdoc' => $request->Tdoc,
+            'NumeroDoc' => $request->NumeroDoc,
+            'Nombres' => $request->Nombres,
+            'Apellidos' => $request->Apellidos,
+            'Direccion' => $request->Direccion,
+            'CorreoInstitucional' => $request->CorreoInstitucional,
+        ]);
+        return redirect()->route('Enteconformador.index')
+            -> with('success', 'Enteconformador actualizado');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $NIS)
     {
+        $enteconform = enteconformador :: findOrFail($NIS);
+    $enteconform-> delete();
+
+    return redirect()->route('Enteconformador.index')
+        -> with('success', 'Enteconformador eliminado');
+
         //
     }
 }

@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class enteconformador extends Model
 { use HasFactory;
+    public $timestamps = false;
+    public $primaryKey = 'NIS';
+
     protected $table = "tbl_enteconformador";
     protected $fillable = ['NIS', 'Tdoc','NumeroDoc','Nombres','Apellidos',
         'Direccion','CorreoInstitucional'
 ];
-    public $timestamps = false;
     //
 }

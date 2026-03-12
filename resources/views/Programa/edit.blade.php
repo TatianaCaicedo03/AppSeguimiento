@@ -1,3 +1,30 @@
-<div>
-    <!-- The best way to take care of the future is to take care of the present moment. - Thich Nhat Hanh -->
-</div>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Regional</title>
+</head>
+<body>
+
+<h2>Editar</h2>
+
+<form action="{{ route('Programa.update', $programadeformacion->NIS) }}" method="POST">
+    @csrf
+    @method('PUT')
+
+
+    <label>Denominación</label><br>
+    <input type="text" name="Denominacion" value="{{ $programadeformacion->Denominacion }}" required>
+    <br><br>
+
+    <label>Observaciones</label><br>
+    <input type="text" name="Observaciones" value="{{ $programadeformacion->Observaciones }}">
+    <br><br>
+
+    <button type="submit">Actualizar</button>
+</form>
+
+<br>
+<a href="{{ route('Programa.index') }}">Volver</a>
+
+</body>
+</html>

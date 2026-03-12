@@ -103,7 +103,7 @@ class RegionalesController extends Controller
         ]);
 
         return redirect()->route('regionales.index')
-            ->with('success', 'EPS actualizada correctamente');
+            ->with('success', 'Regional actualizada correctamente');
 
     }
 

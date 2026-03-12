@@ -27,7 +27,7 @@
                 <td>{{$regional->codigo }}</td>
                 <td>{{$regional->Denominacion }}</td>
                 <td>{{$regional->Observaciones }}</td>
-                <td> <a href="{{asset('uploads/regionalesCamara/'.$regional->cli_anexo_camara) }}"> VER</a></td>
+                <td> <a href="{{asset('uploads/regionalesCamara/'.$regional->cli_anexo_camara) }}"> VER DOCUMENTO</a></td>
                 <td> <a href="{{ route('regionales.edit', $regional->NIS ) }}">Editar</a><br>
                     <a href="{{ route('regionales.show', $regional->NIS ) }}">Ver</a>
 

@@ -4,9 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\enteconformador;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class EnteconformadoController extends Controller
 {
+    public static function where(string $string, mixed $cedula)
+    {
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -36,6 +41,8 @@ class EnteconformadoController extends Controller
             'Apellidos' => ['required'],
             'Direccion' => ['required'],
             'CorreoInstitucional' => ['required'],
+            'nis_rol' => ['required'],
+            'Contrasena' => ['required'],
         ]);
         if ($v->fails()) {
             return back()-> with('errors', $v->errors());
@@ -75,12 +82,14 @@ class EnteconformadoController extends Controller
         $enteconform = enteconformador :: findOrFail($NIS);
         $enteconform->update ([
             'NIS' => $request-> $NIS,
-            'Tdoc' => $request->Tdoc,
+            'FK_Tdoc' => $request->FK_Tdoc,
             'NumeroDoc' => $request->NumeroDoc,
             'Nombres' => $request->Nombres,
             'Apellidos' => $request->Apellidos,
             'Direccion' => $request->Direccion,
             'CorreoInstitucional' => $request->CorreoInstitucional,
+            'FK_nis_rol' => $request->FK_nis_rol,
+            'Contrasena' => $request->Contrasena
         ]);
         return redirect()->route('Enteconformador.index')
             -> with('success', 'Enteconformador actualizado');

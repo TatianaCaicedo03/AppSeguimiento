@@ -12,3 +12,4 @@ Route::resource('regionales', RegionalesController::class);
 Route::resource('Administrativos', \App\Http\Controllers\AdministrativosController::class);
 Route::resource('Aprendices', \App\Http\Controllers\AprendicesController::class);
 Route::resource('Enteconformador', \App\Http\Controllers\EnteconformadoController::class);
+

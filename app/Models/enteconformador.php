@@ -11,8 +11,8 @@ class enteconformador extends Model
     public $primaryKey = 'NIS';
 
     protected $table = "tbl_enteconformador";
-    protected $fillable = ['NIS', 'Tdoc','NumeroDoc','Nombres','Apellidos',
-        'Direccion','CorreoInstitucional'
+    protected $fillable = ['NIS', 'FK_Tdoc','NumeroDoc','Nombres','Apellidos',
+        'Direccion','CorreoInstitucional', 'FK_nis_rol', 'Contrasena'
 ];
     //
 }

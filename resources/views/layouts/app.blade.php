@@ -73,6 +73,64 @@
             .bg3{background:#28a745;}
             .bg4{background:#ffc107;}
 
+
+
+
+            body {
+                font-family: Arial, sans-serif;
+                background: linear-gradient(135deg, #4facfe, #00f2fe);
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .login-box {
+                background: white;
+                padding: 30px;
+                border-radius: 12px;
+                width: 300px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            }
+
+            .login-box h2 {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .input-group {
+                margin-bottom: 15px;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 10px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+            }
+
+            button {
+                width: 100%;
+                padding: 10px;
+                border: none;
+                background: #4facfe;
+                color: white;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background: #00c6ff;
+            }
+
+            .error {
+                background: #ffdddd;
+                color: red;
+                padding: 8px;
+                border-radius: 6px;
+                margin-bottom: 10px;
+                text-align: center;
+            }
         </style>
         @yield('content')
 </div>
